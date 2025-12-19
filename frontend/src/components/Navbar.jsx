@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { FaTaxi, FaUser } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
 import "../styles/Navbar.css";
 
@@ -8,8 +9,8 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <Link to="/" className="navbar-brand">
-          🚌 Travel Booking
+        <Link to="/" className="navbar-brand" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <FaTaxi className="icon-brand" style={{ color: 'var(--primary-light)', fontSize: '1.5rem' }} /> Travel Booking
         </Link>
 
         <div className="navbar-menu">
@@ -42,8 +43,8 @@ const Navbar = () => {
               )}
 
               <div className="user-menu">
-                <Link to="/profile" className="user-name-link">
-                  👤 {user?.name}
+                <Link to="/profile" className="user-name-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <FaUser style={{ color: 'var(--primary-color)' }} /> {user?.name}
                 </Link>
                 <button onClick={logout} className="btn btn-outline">
                   Logout

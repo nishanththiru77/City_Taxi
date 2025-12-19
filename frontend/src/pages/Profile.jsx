@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { FaStar, FaChartLine, FaEdit, FaLock, FaUser, FaEnvelope, FaMobileAlt, FaTheaterMasks, FaBus, FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
 import api from "../config/api";
 import "../styles/Profile.css";
@@ -169,7 +170,7 @@ const Profile = () => {
             <h1>{user?.name}</h1>
             <p className="user-email-header">{user?.email}</p>
             <p className="member-badge">
-              <span className="badge-icon">⭐</span>
+              <span className="badge-icon"><FaStar style={{ color: "var(--warning-color)" }} /></span>
               Member since {getMemberSince()}
             </p>
           </div>
@@ -181,21 +182,21 @@ const Profile = () => {
             className={`tab-button ${activeTab === "overview" ? "active" : ""}`}
             onClick={() => setActiveTab("overview")}
           >
-            <span className="tab-icon">📊</span>
+            <span className="tab-icon"><FaChartLine /></span>
             Overview
           </button>
           <button
             className={`tab-button ${activeTab === "edit" ? "active" : ""}`}
             onClick={() => setActiveTab("edit")}
           >
-            <span className="tab-icon">✏️</span>
+            <span className="tab-icon"><FaEdit /></span>
             Edit Profile
           </button>
           <button
             className={`tab-button ${activeTab === "security" ? "active" : ""}`}
             onClick={() => setActiveTab("security")}
           >
-            <span className="tab-icon">🔒</span>
+            <span className="tab-icon"><FaLock /></span>
             Security
           </button>
         </div>
@@ -210,28 +211,28 @@ const Profile = () => {
                 <h2>Booking Statistics</h2>
                 <div className="stats-grid">
                   <div className="stat-card total">
-                    <div className="stat-icon">📊</div>
+                    <div className="stat-icon" style={{ background: "rgba(124, 58, 237, 0.1)", color: "var(--primary-color)" }}><FaChartLine /></div>
                     <div className="stat-info">
                       <p className="stat-value">{bookingStats.total}</p>
                       <p className="stat-label">Total Bookings</p>
                     </div>
                   </div>
                   <div className="stat-card upcoming">
-                    <div className="stat-icon">🚌</div>
+                    <div className="stat-icon" style={{ background: "rgba(59, 130, 246, 0.1)", color: "var(--info-color)" }}><FaBus /></div>
                     <div className="stat-info">
                       <p className="stat-value">{bookingStats.upcoming}</p>
                       <p className="stat-label">Upcoming Trips</p>
                     </div>
                   </div>
                   <div className="stat-card completed">
-                    <div className="stat-icon">✅</div>
+                    <div className="stat-icon" style={{ background: "rgba(16, 185, 129, 0.1)", color: "var(--success-color)" }}><FaCheckCircle /></div>
                     <div className="stat-info">
                       <p className="stat-value">{bookingStats.completed}</p>
                       <p className="stat-label">Completed</p>
                     </div>
                   </div>
                   <div className="stat-card cancelled">
-                    <div className="stat-icon">❌</div>
+                    <div className="stat-icon" style={{ background: "rgba(239, 68, 68, 0.1)", color: "var(--danger-color)" }}><FaTimesCircle /></div>
                     <div className="stat-info">
                       <p className="stat-value">{bookingStats.cancelled}</p>
                       <p className="stat-label">Cancelled</p>
@@ -245,21 +246,21 @@ const Profile = () => {
                 <h2>Personal Information</h2>
                 <div className="info-grid">
                   <div className="info-item">
-                    <span className="info-icon">👤</span>
+                    <span className="info-icon" style={{ color: "var(--primary-light)" }}><FaUser /></span>
                     <div>
                       <p className="info-label">Full Name</p>
                       <p className="info-value">{user?.name}</p>
                     </div>
                   </div>
                   <div className="info-item">
-                    <span className="info-icon">📧</span>
+                    <span className="info-icon" style={{ color: "var(--primary-light)" }}><FaEnvelope /></span>
                     <div>
                       <p className="info-label">Email</p>
                       <p className="info-value">{user?.email}</p>
                     </div>
                   </div>
                   <div className="info-item">
-                    <span className="info-icon">📱</span>
+                    <span className="info-icon" style={{ color: "var(--primary-light)" }}><FaMobileAlt /></span>
                     <div>
                       <p className="info-label">Phone</p>
                       <p className="info-value">
@@ -268,7 +269,7 @@ const Profile = () => {
                     </div>
                   </div>
                   <div className="info-item">
-                    <span className="info-icon">🎭</span>
+                    <span className="info-icon" style={{ color: "var(--primary-light)" }}><FaTheaterMasks /></span>
                     <div>
                       <p className="info-label">Role</p>
                       <p className="info-value">

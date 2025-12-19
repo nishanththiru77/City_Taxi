@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { FaTicketAlt, FaMoneyBillWave, FaBus, FaLock } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import api from "../config/api";
 import "../styles/Home.css";
@@ -181,22 +182,22 @@ const Home = () => {
           <h2>Why Choose Us?</h2>
           <div className="features-grid">
             <div className="feature-card">
-              <div className="feature-icon">🎫</div>
+              <div className="feature-icon" style={{ color: "var(--primary-color)", background: "rgba(124, 58, 237, 0.1)" }}><FaTicketAlt /></div>
               <h3>Easy Booking</h3>
-              <p>Book your bus tickets in just a few clicks</p>
+              <p>Book your taxi rides in just a few clicks</p>
             </div>
             <div className="feature-card">
-              <div className="feature-icon">💰</div>
+              <div className="feature-icon" style={{ color: "var(--success-color)", background: "rgba(16, 185, 129, 0.1)" }}><FaMoneyBillWave /></div>
               <h3>Best Prices</h3>
-              <p>Get the best deals and offers on bus tickets</p>
+              <p>Get the best deals and offers on taxi rides</p>
             </div>
             <div className="feature-card">
-              <div className="feature-icon">🚌</div>
+              <div className="feature-icon" style={{ color: "var(--secondary-color)", background: "rgba(6, 182, 212, 0.1)" }}><FaBus /></div>
               <h3>Wide Network</h3>
               <p>Thousands of routes across the country</p>
             </div>
             <div className="feature-card">
-              <div className="feature-icon">🔒</div>
+              <div className="feature-icon" style={{ color: "var(--danger-color)", background: "rgba(239, 68, 68, 0.1)" }}><FaLock /></div>
               <h3>Secure Payment</h3>
               <p>100% secure payment gateway</p>
             </div>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { FaChartBar, FaCheckCircle, FaTimesCircle, FaMoneyBillWave, FaTaxi, FaMapMarkedAlt, FaUsers } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import api from "../../config/api";
 import "../../styles/AdminDashboard.css";
@@ -73,7 +74,7 @@ const Dashboard = () => {
               <h3>Total Bookings</h3>
               <div className="stat-value">{stats?.bookings.total || 0}</div>
             </div>
-            <div className="stat-icon">📊</div>
+            <div className="stat-icon"><FaChartBar /></div>
           </div>
         </div>
 
@@ -83,7 +84,7 @@ const Dashboard = () => {
               <h3>Confirmed</h3>
               <div className="stat-value">{stats?.bookings.confirmed || 0}</div>
             </div>
-            <div className="stat-icon">✅</div>
+            <div className="stat-icon"><FaCheckCircle /></div>
           </div>
         </div>
 
@@ -93,7 +94,7 @@ const Dashboard = () => {
               <h3>Cancelled</h3>
               <div className="stat-value">{stats?.bookings.cancelled || 0}</div>
             </div>
-            <div className="stat-icon">❌</div>
+            <div className="stat-icon"><FaTimesCircle /></div>
           </div>
         </div>
 
@@ -103,7 +104,7 @@ const Dashboard = () => {
               <h3>Total Revenue</h3>
               <div className="stat-value">₹{stats?.revenue || 0}</div>
             </div>
-            <div className="stat-icon revenue">💰</div>
+            <div className="stat-icon revenue"><FaMoneyBillWave /></div>
           </div>
         </div>
 
@@ -113,7 +114,7 @@ const Dashboard = () => {
               <h3>Total Taxis</h3>
               <div className="stat-value">{stats?.taxis || 0}</div>
             </div>
-            <div className="stat-icon buses">🚖</div>
+            <div className="stat-icon buses"><FaTaxi /></div>
           </div>
         </div>
 
@@ -123,7 +124,7 @@ const Dashboard = () => {
               <h3>Active Routes</h3>
               <div className="stat-value">{stats?.routes || 0}</div>
             </div>
-            <div className="stat-icon routes">🗺️</div>
+            <div className="stat-icon routes"><FaMapMarkedAlt /></div>
           </div>
         </div>
 
@@ -133,7 +134,7 @@ const Dashboard = () => {
               <h3>Registered Users</h3>
               <div className="stat-value">{stats?.users || 0}</div>
             </div>
-            <div className="stat-icon">👥</div>
+            <div className="stat-icon"><FaUsers /></div>
           </div>
         </div>
       </div>

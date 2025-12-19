@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { FaMobileAlt, FaCreditCard, FaUniversity } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../config/api";
@@ -301,7 +302,7 @@ const Payment = () => {
                       onChange={(e) => setPaymentMethod(e.target.value)}
                     />
                     <span className="payment-label">
-                      <span className="payment-icon">📱</span>
+                      <span className="payment-icon"><FaMobileAlt /></span>
                       UPI
                     </span>
                   </label>
@@ -314,7 +315,7 @@ const Payment = () => {
                       onChange={(e) => setPaymentMethod(e.target.value)}
                     />
                     <span className="payment-label">
-                      <span className="payment-icon">💳</span>
+                      <span className="payment-icon"><FaCreditCard /></span>
                       Credit/Debit Card
                     </span>
                   </label>
@@ -327,7 +328,7 @@ const Payment = () => {
                       onChange={(e) => setPaymentMethod(e.target.value)}
                     />
                     <span className="payment-label">
-                      <span className="payment-icon">🏦</span>
+                      <span className="payment-icon"><FaUniversity /></span>
                       Net Banking
                     </span>
                   </label>
