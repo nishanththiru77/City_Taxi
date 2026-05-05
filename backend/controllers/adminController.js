@@ -330,3 +330,26 @@ exports.updateUserStatus = async (req, res, next) => {
     next(error);
   }
 };
+
+// @desc    Seed database with sample data
+// @route   POST /api/admin/seed
+// @access  Private/Admin
+exports.seedDatabase = async (req, res, next) => {
+  try {
+    const seedDatabaseFn = require("../seedDatabase");
+    
+    const result = await seedDatabaseFn();
+
+    res.status(200).json({
+      success: true,
+      message: "Database seeded successfully",
+      data: {
+        taxisCreated: result.taxis,
+        routesCreated: result.routes,
+        adminCreated: result.admin,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};

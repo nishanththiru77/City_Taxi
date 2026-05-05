@@ -4,12 +4,18 @@ const cors = require("cors");
 const morgan = require("morgan");
 const connectDB = require("./config/db");
 const { errorHandler } = require("./middleware/errorHandler");
+const seedDatabase = require("./seedDatabase");
 
 // Load environment variables
 dotenv.config();
 
 // Connect to database
 connectDB();
+
+// Seed database on startup (development mode)
+if (process.env.NODE_ENV !== "production") {
+  seedDatabase().catch(err => console.error("❌ Seeding failed:", err));
+}
 
 // Initialize express app
 const app = express();

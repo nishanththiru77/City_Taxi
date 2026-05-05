@@ -14,6 +14,7 @@ const {
   getStats,
   getAllUsers,
   updateUserStatus,
+  seedDatabase,
 } = require("../controllers/adminController");
 const { protectAdmin } = require("../middleware/auth");
 
@@ -41,5 +42,8 @@ router.get("/stats", getStats);
 // User management routes
 router.get("/users", getAllUsers);
 router.put("/users/:id", updateUserStatus);
+
+// Database seeding (admin only)
+router.post("/seed", seedDatabase);
 
 module.exports = router;

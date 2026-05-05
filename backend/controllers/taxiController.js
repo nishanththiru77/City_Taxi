@@ -23,10 +23,11 @@ exports.searchTaxis = async (req, res, next) => {
       isActive: true,
     }).populate("taxi");
 
-    // Get availability for each route (taxis are either available or booked)
+    // Get availability for each route (calculate based on available seats)
     const routesWithAvailability = await Promise.all(
       routes.map(async (route) => {
-        const existingBooking = await Booking.findOne({
+        // Find all confirmed bookings for this route on this date
+        const bookings = await Booking.find({
           route: route._id,
           rideDate: {
             $gte: new Date(date).setHours(0, 0, 0, 0),
@@ -35,7 +36,15 @@ exports.searchTaxis = async (req, res, next) => {
           bookingStatus: "confirmed",
         });
 
-        const isAvailable = !existingBooking;
+        // Calculate total booked passengers
+        const totalBookedPassengers = bookings.reduce(
+          (sum, booking) => sum + booking.passengerCount,
+          0
+        );
+
+        // Calculate available seats
+        const availableSeats = route.taxi.capacity - totalBookedPassengers;
+        const isAvailable = availableSeats > 0;
 
         return {
           _id: route._id,
@@ -48,14 +57,16 @@ exports.searchTaxis = async (req, res, next) => {
           distance: route.distance,
           price: route.price,
           isAvailable,
-          availableSeats: isAvailable ? route.taxi.capacity : 0,
+          availableSeats: Math.max(0, availableSeats),
+          totalCapacity: route.taxi.capacity,
           offers: route.offers,
           discount: route.discount,
         };
       })
     );
 
-    // Filter out routes with no availability
+    // Return all routes with availability info
+    // Frontend can filter if desired, but show routes with available seats
     const availableRoutes = routesWithAvailability.filter((r) => r.isAvailable);
 
     res.status(200).json({
